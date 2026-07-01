@@ -1,0 +1,36 @@
+services:
+  node1:
+    build: .
+    container_name: xhashsphere-node1
+    environment:
+      NODE_ID: node1
+      ADDR: :8081
+      PUBLIC_URL: http://node1:8081
+      CLUSTER_NODES: node1=http://node1:8081,node2=http://node2:8082,node3=http://node3:8083
+      REPLICATION_FACTOR: 2
+    ports:
+      - "8081:8081"
+
+  node2:
+    build: .
+    container_name: xhashsphere-node2
+    environment:
+      NODE_ID: node2
+      ADDR: :8082
+      PUBLIC_URL: http://node2:8082
+      CLUSTER_NODES: node1=http://node1:8081,node2=http://node2:8082,node3=http://node3:8083
+      REPLICATION_FACTOR: 2
+    ports:
+      - "8082:8082"
+
+  node3:
+    build: .
+    container_name: xhashsphere-node3
+    environment:
+      NODE_ID: node3
+      ADDR: :8083
+      PUBLIC_URL: http://node3:8083
+      CLUSTER_NODES: node1=http://node1:8081,node2=http://node2:8082,node3=http://node3:8083
+      REPLICATION_FACTOR: 2
+    ports:
+      - "8083:8083"

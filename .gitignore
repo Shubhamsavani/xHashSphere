@@ -1,0 +1,16 @@
+# Go build and test output
+.gocache/
+bin/
+dist/
+*.test
+*.out
+coverage.out
+
+# Local environment files
+.env
+*.log
+
+# OS and editor files
+.DS_Store
+.vscode/
+.idea/
